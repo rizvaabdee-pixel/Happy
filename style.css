@@ -1,0 +1,1083 @@
+/* =========================================
+   GOOGLE FONT
+========================================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,
+body{
+
+width:100%;
+height:100%;
+overflow:hidden;
+
+font-family:'Poppins',sans-serif;
+
+background:#000814;
+
+color:white;
+
+}
+
+body{
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+/* =========================================
+   CANVAS
+========================================= */
+
+#stars{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+z-index:-8;
+
+}
+
+/* =========================================
+   BACKGROUND GALAXY
+========================================= */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+width:180%;
+height:180%;
+
+left:-40%;
+top:-40%;
+
+background:
+
+radial-gradient(circle at 20% 30%,
+rgba(88,101,242,.35),
+transparent 40%),
+
+radial-gradient(circle at 80% 20%,
+rgba(255,0,170,.20),
+transparent 35%),
+
+radial-gradient(circle at 50% 80%,
+rgba(0,255,255,.18),
+transparent 40%),
+
+linear-gradient(#02040a,#03091a,#010203);
+
+animation:
+galaxyMove 40s linear infinite;
+
+z-index:-10;
+
+}
+
+/* =========================================
+   NEBULA
+========================================= */
+
+.nebula{
+
+position:absolute;
+
+width:600px;
+height:600px;
+
+border-radius:50%;
+
+filter:blur(120px);
+
+opacity:.25;
+
+animation:
+floatNebula 20s ease-in-out infinite;
+
+}
+
+.nebula1{
+
+background:#7d5cff;
+
+left:-150px;
+top:-100px;
+
+}
+
+.nebula2{
+
+background:#1cc8ff;
+
+right:-200px;
+bottom:-150px;
+
+animation-delay:8s;
+
+}
+
+/* =========================================
+   AURORA
+========================================= */
+
+.aurora{
+
+position:absolute;
+
+width:120%;
+
+height:220px;
+
+left:-10%;
+
+filter:blur(70px);
+
+opacity:.35;
+
+mix-blend-mode:screen;
+
+}
+
+.aurora1{
+
+top:5%;
+
+background:
+
+linear-gradient(
+90deg,
+
+transparent,
+
+#00f7ff,
+
+#8a2be2,
+
+transparent
+
+);
+
+animation:
+auroraMove 15s ease-in-out infinite;
+
+}
+
+.aurora2{
+
+bottom:5%;
+
+background:
+
+linear-gradient(
+90deg,
+
+transparent,
+
+#ff5fd7,
+
+#7df9ff,
+
+transparent
+
+);
+
+animation:
+auroraMove2 20s ease-in-out infinite;
+
+}
+
+/* =========================================
+   GLASS
+========================================= */
+
+.glass{
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+backdrop-filter:blur(3px);
+
+background:
+
+linear-gradient(
+
+to bottom,
+
+rgba(255,255,255,.02),
+
+rgba(255,255,255,.01)
+
+);
+
+z-index:-2;
+
+}
+
+/* =========================================
+   MAIN SCENE
+========================================= */
+
+#scene{
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+padding:25px;
+
+}
+
+.center{
+
+max-width:700px;
+
+animation:
+appear 2.2s ease;
+
+}
+
+/* =========================================
+   TITLE
+========================================= */
+
+#title{
+
+font-size:60px;
+  
+position: relative;
+top: -180px;
+
+font-family:
+'Great Vibes',
+cursive;
+
+color:white;
+
+text-shadow:
+
+0 0 15px white,
+
+0 0 40px #6ca8ff,
+
+0 0 90px #7d5cff;
+
+animation:none;
+
+}
+
+#subtitle{
+
+margin-top:15px;
+
+font-weight:300;
+
+letter-spacing:2px;
+
+font-size:18px;
+
+opacity:.9;
+
+}
+
+/* =========================================
+   LOADING SCREEN
+========================================= */
+
+#loading{
+position:fixed;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:#01030b;
+z-index:9999;
+transition:opacity 1.2s ease,visibility 1.2s ease;
+}
+
+#loading.hide{
+opacity:0;
+visibility:hidden;
+}
+
+.loader{
+width:70px;
+height:70px;
+border-radius:50%;
+border:3px solid rgba(255,255,255,.08);
+border-top:3px solid #7df9ff;
+border-right:3px solid #9b7dff;
+animation:loaderSpin 1.2s linear infinite;
+box-shadow:
+0 0 20px rgba(125,249,255,.4),
+0 0 45px rgba(155,125,255,.25);
+}
+
+#loading p{
+margin-top:18px;
+font-size:15px;
+letter-spacing:3px;
+color:#cfd8ff;
+animation:pulseText 2s infinite;
+}
+
+/* =========================================
+   INTRO
+========================================= */
+
+#intro{
+position:fixed;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:transparent;
+z-index:20;
+pointer-events:none;
+animation:introFade 5s forwards;
+}
+
+#intro h1{
+font-size:70px;
+animation:floatEmoji 4s ease-in-out infinite;
+}
+
+#intro h2{
+margin-top:20px;
+font-size:34px;
+font-family:'Great Vibes',cursive;
+text-shadow:
+0 0 20px white,
+0 0 45px #7d5cff;
+}
+
+/* =========================================
+   HEART
+========================================= */
+
+.heart{
+position:relative;
+width:90px;
+height:90px;
+margin:0 auto 30px;
+transform:rotate(-45deg);
+background:#ff4fa0;
+animation:heartBeat 1.8s infinite;
+box-shadow:
+0 0 25px #ff4fa0,
+0 0 60px rgba(255,79,160,.45);
+}
+
+.heart::before,
+.heart::after{
+content:"";
+position:absolute;
+width:90px;
+height:90px;
+border-radius:50%;
+background:#ff4fa0;
+}
+
+.heart::before{
+top:-45px;
+left:0;
+}
+
+.heart::after{
+left:45px;
+top:0;
+}
+
+/* =========================================
+   LYRICS
+========================================= */
+
+#lyrics{
+margin-top:35px;
+font-size:21px;
+line-height:1.8;
+font-weight:300;
+opacity:0;
+transition:1,5s;
+text-shadow:
+0 0 15px rgba(255,255,255,.45);
+}
+
+/* =========================================
+   FADE
+========================================= */
+
+#fade{
+position:fixed;
+inset:0;
+background:black;
+opacity:0;
+pointer-events:none;
+transition:opacity 2s ease;
+z-index:100;
+}
+
+#fade.show{
+opacity:1;
+}
+
+/* =========================================
+   BOTTOM GLOW
+========================================= */
+
+.bottomGlow{
+position:absolute;
+bottom:-180px;
+left:50%;
+transform:translateX(-50%);
+width:900px;
+height:350px;
+border-radius:50%;
+background:
+radial-gradient(circle,
+rgba(122,92,255,.45),
+transparent 70%);
+filter:blur(70px);
+animation:bottomPulse 7s ease-in-out infinite;
+z-index:-3;
+}
+
+/* =========================================
+   INTRO GLOW
+========================================= */
+
+.introGlow{
+position:absolute;
+width:300px;
+height:300px;
+border-radius:50%;
+background:
+radial-gradient(circle,
+rgba(255,255,255,.35),
+transparent 70%);
+filter:blur(50px);
+animation:glowPulse 4s infinite;
+}
+
+/* =========================================
+   KEYFRAMES
+========================================= */
+
+@keyframes loaderSpin{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+@keyframes pulseText{
+0%,100%{opacity:.5;}
+50%{opacity:1;}
+}
+
+@keyframes glowPulse{
+0%,100%{
+transform:scale(1);
+opacity:.35;
+}
+50%{
+transform:scale(1.3);
+opacity:.7;
+}
+}
+
+@keyframes heartBeat{
+0%,100%{
+transform:rotate(-45deg) scale(1);
+}
+15%{
+transform:rotate(-45deg) scale(1.12);
+}
+30%{
+transform:rotate(-45deg) scale(.95);
+}
+45%{
+transform:rotate(-45deg) scale(1.15);
+}
+}
+
+@keyframes floatEmoji{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-18px);
+}
+}
+
+@keyframes introFade{
+0%{
+opacity:0;
+}
+20%{
+opacity:1;
+}
+70%{
+opacity:1;
+}
+100%{
+opacity:0;
+visibility:hidden;
+}
+}
+
+@keyframes bottomPulse{
+0%,100%{
+transform:translateX(-50%) scale(1);
+}
+50%{
+transform:translateX(-50%) scale(1.15);
+}
+}
+
+/* =========================================
+   SHOOTING STAR
+========================================= */
+
+#shooting-container{
+position:fixed;
+inset:0;
+overflow:hidden;
+pointer-events:none;
+z-index:-1;
+}
+
+.shooting-star{
+
+position:absolute;
+
+width:180px;
+height:2px;
+
+background:
+linear-gradient(
+90deg,
+white,
+rgba(255,255,255,0)
+);
+
+border-radius:999px;
+
+box-shadow:
+0 0 10px white,
+0 0 20px #7df9ff,
+0 0 35px #7d5cff;
+
+transform:rotate(-25deg);
+
+animation:
+shootingStar linear forwards;
+
+}
+
+.shooting-star::before{
+
+content:"";
+
+position:absolute;
+
+right:0;
+top:-3px;
+
+width:8px;
+height:8px;
+
+border-radius:50%;
+
+background:white;
+
+box-shadow:
+0 0 15px white,
+0 0 25px white;
+
+}
+
+/* =========================================
+   FLOATING PARTICLES
+========================================= */
+
+#particles{
+
+position:fixed;
+
+inset:0;
+
+pointer-events:none;
+
+overflow:hidden;
+
+z-index:-1;
+
+}
+
+.spark{
+
+position:absolute;
+
+width:4px;
+height:4px;
+
+border-radius:50%;
+
+background:white;
+
+box-shadow:
+0 0 10px white,
+0 0 20px #7df9ff;
+
+animation:
+sparkFloat linear forwards;
+
+}
+
+/* =========================================
+   ANIMATION HELPERS
+========================================= */
+
+.show{
+
+opacity:1 !important;
+
+transform:
+translateY(0)
+scale(1);
+
+}
+
+.hidden{
+
+opacity:0;
+
+transform:
+translateY(25px)
+scale(.95);
+
+}
+
+/* =========================================
+   TITLE EFFECT
+========================================= */
+
+@keyframes titleGlow{
+
+0%,100%{
+
+text-shadow:
+
+0 0 10px white,
+0 0 25px #7df9ff,
+0 0 50px #7d5cff;
+
+}
+
+50%{
+
+text-shadow:
+
+0 0 20px white,
+0 0 50px #7df9ff,
+0 0 90px #7d5cff;
+
+}
+
+}
+
+/* =========================================
+   APPEAR EFFECT
+========================================= */
+
+@keyframes appear{
+
+from{
+
+opacity:0;
+
+transform:
+translateY(40px)
+scale(.95);
+
+}
+
+to{
+
+opacity:1;
+
+transform:
+translateY(0)
+scale(1);
+
+}
+
+}
+
+/* =========================================
+   GALAXY MOTION
+========================================= */
+
+@keyframes galaxyMove{
+
+0%{
+
+transform:
+rotate(0deg)
+scale(1);
+
+}
+
+50%{
+
+transform:
+rotate(4deg)
+scale(1.08);
+
+}
+
+100%{
+
+transform:
+rotate(0deg)
+scale(1);
+
+}
+
+}
+
+/* =========================================
+   AURORA MOTION
+========================================= */
+
+@keyframes auroraMove{
+
+0%,100%{
+
+transform:
+translateX(-5%)
+translateY(0);
+
+}
+
+50%{
+
+transform:
+translateX(5%)
+translateY(25px);
+
+}
+
+}
+
+@keyframes auroraMove2{
+
+0%,100%{
+
+transform:
+translateX(5%)
+translateY(0);
+
+}
+
+50%{
+
+transform:
+translateX(-5%)
+translateY(-25px);
+
+}
+
+}
+
+/* =========================================
+   NEBULA MOTION
+========================================= */
+
+@keyframes floatNebula{
+
+0%,100%{
+
+transform:
+translate(0,0)
+scale(1);
+
+}
+
+25%{
+
+transform:
+translate(40px,-25px)
+scale(1.08);
+
+}
+
+50%{
+
+transform:
+translate(-30px,20px)
+scale(1.12);
+
+}
+
+75%{
+
+transform:
+translate(25px,35px)
+scale(1.04);
+
+}
+
+}
+
+/* =========================================
+   SHOOTING STAR ANIMATION
+========================================= */
+
+@keyframes shootingStar{
+
+0%{
+
+opacity:0;
+
+transform:
+translateX(0)
+translateY(0)
+rotate(-25deg);
+
+}
+
+10%{
+
+opacity:1;
+
+}
+
+100%{
+
+opacity:0;
+
+transform:
+translateX(-1200px)
+translateY(650px)
+rotate(-25deg);
+
+}
+
+}
+
+/* =========================================
+   SPARK ANIMATION
+========================================= */
+
+@keyframes sparkFloat{
+
+0%{
+
+opacity:0;
+
+transform:
+translateY(0)
+scale(0);
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+opacity:0;
+
+transform:
+translateY(-120px)
+scale(1.5);
+
+}
+
+}
+
+/* =========================================
+   MOBILE OPTIMIZATION
+========================================= */
+
+@media (max-width:768px){
+
+#title{
+
+font-size:42px;
+
+}
+
+#subtitle{
+
+font-size:15px;
+
+padding:0 10px;
+
+}
+
+#lyrics{
+
+font-size:17px;
+
+padding:0 15px;
+
+}
+
+.heart{
+
+width:70px;
+height:70px;
+
+}
+
+.heart::before,
+.heart::after{
+
+width:70px;
+height:70px;
+
+}
+
+.heart::before{
+
+top:-35px;
+
+}
+
+.heart::after{
+
+left:35px;
+
+}
+
+}
+
+/* =========================================
+   EXTRA SMALL DEVICES
+========================================= */
+
+@media (max-width:420px){
+
+#title{
+
+font-size:34px;
+
+}
+
+#subtitle{
+
+font-size:13px;
+
+}
+
+#lyrics{
+
+font-size:15px;
+
+line-height:1.7;
+
+}
+
+}
+
+/* =========================================
+   PERFORMANCE
+========================================= */
+
+canvas,
+.nebula,
+.aurora,
+.shooting-star{
+
+will-change:
+transform,
+opacity;
+
+}
+
+#stars{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.shooting-star{
+    position:fixed;
+    width:2px;
+    height:2px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:
+        0 0 8px #fff,
+        0 0 15px #7df9ff,
+        0 0 25px #7df9ff;
+    z-index:2;
+    pointer-events:none;
+}
+
+.shooting-star::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    right:0;
+    width:140px;
+    height:2px;
+    transform:translateY(-50%);
+    background:linear-gradient(
+        to left,
+        rgba(255,255,255,.9),
+        rgba(125,249,255,.5),
+        transparent
+    );
+}
+
+@keyframes meteor{
+
+0%{
+transform:translate(0,0) rotate(-25deg);
+opacity:0;
+}
+
+10%{
+opacity:1;
+}
+
+100%{
+transform:translate(-650px,650px) rotate(-25deg);
+opacity:0;
+}
+
+}
